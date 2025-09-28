@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ashish Yadav - Portfolio</title>
+    <style>
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Navigation Styles */
+        nav {
+            background-color: #2c3e50;
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 2rem;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+        }
+        
+        .nav-links a:hover, .nav-links a.active {
+            background-color: #3498db;
+            color: white;
+        }
+        
+        /* Page Styles */
+        .page {
+            display: none;
+            padding: 3rem 0;
+            min-height: calc(100vh - 80px);
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        .page-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .page-header h1 {
+            font-size: 2.5rem;
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+        
+        .page-header p {
+            color: #7f8c8d;
+            font-size: 1.1rem;
+        }
+        
+        /* Introduction Page */
+        .intro-content {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+        
+        .profile-image {
+            flex: 1;
+            text-align: center;
+        }
+        
+        .profile-image img {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #3498db;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .intro-text {
+            flex: 2;
+        }
+        
+        .intro-text h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #2c3e50;
+        }
+        
+        .intro-text p {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+        
+        .contact-info {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            background-color: #ecf0f1;
+            border-radius: 8px;
+        }
+        
+        .contact-info p {
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Academic Page */
+        .education-timeline {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .education-item {
+            background: white;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            position: relative;
+            border-left: 4px solid #3498db;
+            transition: transform 0.3s;
+        }
+        
+        .education-item:hover {
+            transform: translateX(5px);
+        }
+        
+        .education-item h3 {
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+        
+        .education-item .date {
+            color: #7f8c8d;
+            font-style: italic;
+            margin-bottom: 0.5rem;
+        }
+        
+        .skills-section {
+            margin-top: 3rem;
+        }
+        
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .skill-item {
+            background: white;
+            padding: 1rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        
+        /* Hobbies Page */
+        .hobbies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .hobby-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .hobby-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .hobby-image {
+            height: 200px;
+            background-color: #3498db;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .hobby-content {
+            padding: 1.5rem;
+        }
+        
+        .hobby-content h3 {
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 1.5rem 0;
+            margin-top: 2rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .intro-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .nav-container {
+                flex-direction: column;
+            }
+            
+            .nav-links {
+                margin-top: 1rem;
+            }
+            
+            .nav-links li {
+                margin: 0 0.5rem;
+            }
+            
+            .profile-image img {
+                width: 250px;
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container nav-container">
+            <div class="logo">Ashish Yadav</div>
+            <ul class="nav-links">
+                <li><a href="#" class="nav-link active" data-page="intro">Introduction</a></li>
+                <li><a href="#" class="nav-link" data-page="academic">Academic Details</a></li>
+                <li><a href="#" class="nav-link" data-page="hobbies">Hobbies</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Introduction Page -->
+    <section id="intro" class="page active">
+        <div class="container">
+            <div class="page-header">
+                <h1>Introduction</h1>
+                <p>Get to know me better</p>
+            </div>
+            <div class="intro-content">
+                <div class="profile-image">
+                    <!-- Using a placeholder image since your image path might be incorrect -->
+                    <img src="p1.png" alt="Ashish Yadav">
+                </div>
+                <div class="intro-text">
+                    <h2>Hello, I'm Ashish Yadav</h2>
+                    <p>Welcome to my personal portfolio website! I'm a passionate individual with a keen interest in learning and growing both personally and professionally.</p>
+                    <p>I believe in the power of continuous improvement and strive to challenge myself every day. This website showcases my academic journey and personal interests.</p>
+                    <p>Currently pursuing my Bachelor's degree in Information Technology at IIIT Manipur, I'm excited about the opportunities in the tech field and eager to develop my skills further.</p>
+                    
+                    <div class="contact-info">
+                        <p><strong>Email:</strong> ashish.yadav@gmail.com</p>
+                        <p><strong>Location:</strong> Manipur, India</p>
+                        <p><strong>Education:</strong> IIIT Manipur</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Academic Details Page -->
+    <section id="academic" class="page">
+        <div class="container">
+            <div class="page-header">
+                <h1>Academic Details</h1>
+                <p>My educational journey</p>
+            </div>
+            <div class="education-timeline">
+                <div class="education-item">
+                    <h3>Bachelor's Degree in Information Technology</h3>
+                    <div class="date">2024 - 2028 (Expected)</div>
+                    <p><strong>IIIT Manipur</strong></p>
+                    <p>Currently pursuing my undergraduate degree with a focus on software development, algorithms, and computer systems.</p>
+                </div>
+                <div class="education-item">
+                    <h3>Intermediate (12th Grade)</h3>
+                    <div class="date">2023</div>
+                    <p><strong>Ganesh Public School</strong></p>
+                    <p>Completed with 90% marks, with focus on Physics, Chemistry, and Mathematics.</p>
+                </div>
+                <div class="education-item">
+                    <h3>Currently Learning</h3>
+                    <p>Web Technology, Data Structures, Algorithms, and Database Management Systems.</p>
+                </div>
+            </div>
+            
+            <div class="skills-section">
+                <h2 class="page-header">Technical Skills</h2>
+                <div class="skills-grid">
+                    <div class="skill-item">HTML & CSS</div>
+                    <div class="skill-item">JavaScript</div>
+                    <div class="skill-item">Python</div>
+                    <div class="skill-item">C/C++</div>
+                    <div class="skill-item">Data Structures</div>
+                    <div class="skill-item">Problem Solving</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hobbies Page -->
+    <section id="hobbies" class="page">
+        <div class="container">
+            <div class="page-header">
+                <h1>My Hobbies</h1>
+                <p>What I enjoy doing in my free time</p>
+            </div>
+            <div class="hobbies-grid">
+                <div class="hobby-card">
+                    <div class="hobby-image" style="background-color: #e74c3c;">
+                        Gaming
+                    </div>
+                    <div class="hobby-content">
+                        <h3>Gaming</h3>
+                        <p>I enjoy playing strategic online games that challenge my problem-solving skills and quick thinking. Gaming helps me relax while keeping my mind sharp.</p>
+                    </div>
+                </div>
+                <div class="hobby-card">
+                    <div class="hobby-image" style="background-color: #2ecc71;">
+                        Reading
+                    </div>
+                    <div class="hobby-content">
+                        <h3>Reading</h3>
+                        <p>I'm an avid reader with interests spanning technology, science fiction, and personal development. Reading helps me gain new perspectives and knowledge.</p>
+                    </div>
+                </div>
+                <div class="hobby-card">
+                    <div class="hobby-image" style="background-color: #9b59b6;">
+                        Exploring Tech
+                    </div>
+                    <div class="hobby-content">
+                        <h3>Technology Exploration</h3>
+                        <p>I love staying updated with the latest technology trends, experimenting with new software, and understanding how different technologies work together.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 Ashish Yadav. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const pages = document.querySelectorAll('.page');
+            
+            // Function to show a specific page
+            function showPage(pageId) {
+                // Hide all pages
+                pages.forEach(page => {
+                    page.classList.remove('active');
+                });
+                
+                // Remove active class from all nav links
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                });
+                
+                // Show the selected page
+                document.getElementById(pageId).classList.add('active');
+                
+                // Add active class to clicked nav link
+                document.querySelector(`[data-page="${pageId}"]`).classList.add('active');
+            }
+            
+            // Add click event listeners to navigation links
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const pageId = this.getAttribute('data-page');
+                    showPage(pageId);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
